@@ -1,0 +1,67 @@
+# Library project creation with maven archetipe
+In this demo a new simple library project is created using maven archetype.
+
+You can use *Maven Projects* Explorer
+Or you can execute the maven command directly
+```bash
+mvn archetype:generate -DarchetypeArtifactId="archetype-quickstart-jdk8" -DarchetypeGroupId="com.github.ngeor" -DgroupId="com.msready19.raist213" -DartifactId="reverser" -Dversion="1.0-SNAPSHOT" -Dpackage="com.msready19.raist213"
+```
+As a result it creates a *Hello World* application with a simple test.
+
+![hello world app](images/archetype-sampleapp.png)
+
+This application can be built by executing *package* maven goal.
+```bash
+mvn package
+``` 
+This command generated a jar file into ./target folder. It can be executed using java runtime with following command:
+```bash
+java -cp .\target\reverser-1.0-SNAPSHOT.jar com.msready19.raist213.App
+```
+![hello world](images/archetype-runapp.png)
+
+For this sample I removed the useless generated classes and I added a new class SuperUtilities with a *doReverse* method. This method reverse a String.
+```java
+package com.msready19.raist213;
+
+public class SuperUtilities {
+    public String doReverse(String source) {
+        int length = source.length();
+        char[] tmpResult = new char[length];
+        for (int i = 0; i < length; i++) {
+            tmpResult[i] = source.charAt(length - i - 1);
+        }
+        return new String(tmpResult);
+    }
+}
+```
+With its corresponding test
+```java
+package com.msready19.raist213;
+
+import static org.junit.Assert.assertEquals;
+
+import org.junit.Test;
+
+public class SuperUtilitiesTest {
+
+    @Test
+    public void doReverse() {
+        String source = "abcde";
+        String expected = "edcba";
+        SuperUtilities r = new SuperUtilities();
+        String actual = r.doReverse(source);
+        assertEquals(expected, actual);
+    }
+}
+```
+You can execute the tests from the:
+- *Test Explorer*
+// TODO: ADD picture
+- From the test itself. // TODO: ADD PICTURE
+- From Maven. In maven the tests will be executed in the following standard goals:
+  - test 
+  - package, and all the goals that include package, such as deploy.
+```bash
+mvn package
+```
