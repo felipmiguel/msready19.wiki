@@ -9,7 +9,7 @@ mvn archetype:generate -DarchetypeArtifactId="archetype-quickstart-jdk8" -Darche
 As a result it creates a *Hello World* application with a simple test.
 
 ![hello world app](images/archetype-sampleapp.png)
-[[./images/archetype-sampleapp.png|alt=hello world app]]
+[[/Demo1/images/archetype-sampleapp.png|alt=hello world app]]
 
 This application can be built by executing *package* maven goal.
 ```bash
