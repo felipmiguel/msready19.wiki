@@ -1,4 +1,4 @@
-# Library project creation with maven archetipe
+# Library project creation with maven archetype
 In this demo a new simple library project is created using maven archetype.
 
 You can use *Maven Projects* Explorer
