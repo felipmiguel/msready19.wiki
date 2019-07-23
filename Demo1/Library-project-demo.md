@@ -8,7 +8,6 @@ mvn archetype:generate -DarchetypeArtifactId="archetype-quickstart-jdk8" -Darche
 ```
 As a result it creates a *Hello World* application with a simple test.
 
-![hello world app](images/archetype-sampleapp.png)
 [[/Demo1/images/archetype-sampleapp.png|alt=hello world app]]
 
 This application can be built by executing *package* maven goal.
@@ -19,7 +18,7 @@ This command generated a jar file into ./target folder. It can be executed using
 ```bash
 java -cp .\target\reverser-1.0-SNAPSHOT.jar com.msready19.raist213.App
 ```
-![hello world](images/archetype-runapp.png)
+[[/Demo1/images/archetype-runapp.png|alt=hello world]]
 
 For this sample I removed the useless generated classes and I added a new class SuperUtilities with a *doReverse* method. This method reverse a String.
 ```java
@@ -58,8 +57,8 @@ public class SuperUtilitiesTest {
 ```
 You can execute the tests from:
 - *Test Explorer*
-![Test Explorer](images/test-explorer.png)
-- From the code editor. ![Test code editor](images/test-code.png)
+[[/Demo1/images/test-explorer.png|alt=Test Explorer]]
+- From the code editor. [[/Demo1/images/test-code.png|alt=Test code editor]]
 - From Maven. In maven the tests will be executed in the following standard goals:
   - test 
   - package, and all the goals that include package, such as deploy.
