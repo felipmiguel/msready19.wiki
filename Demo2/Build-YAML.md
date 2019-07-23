@@ -7,11 +7,11 @@ Instead, the classic editor is more graphical but as it doesn't manage files it 
 In this demo it will be configured a build pipeline for the [library project][libprojectdemo]. The build will be prepared to execute *package* goal. As this goal includes also test goal the build pipeline will be configured to analyze the code coverage. The results of both test and code coverage are shown in the build pipeline results summary page.
 
 ## Create New Build Pipeline
-1. Go to Pipelines/Builds [[/Demo2/images/pipeline-build.png|alt=Pipelines Build]]
+1. Go to Pipelines/Builds [[/Demo2/images/pipelines-build.png|alt=Pipelines Build]]
 2. Create a new build pipeline [[/Demo2/images/pipelines-build-new.png|alt=New Build Pipeline]]
 3. As the code is being hosted in github.com, select *GitHub YAML* [[/Demo2/images/build-yaml.png|alt=Select GitHub YAML]]
 4. Select the repository in GitHub
-5. Configure the pipeline. Select **Maven** template. This template is used instead of *Maven package Java project Web App to Linux on Azure*. The reason is that several webapps will be deployed in the same release pipeline and it will depend on several build results. If you only have one project and you want to release it directly everytime you commit it could be better to use that template. [[/Demo2/images/build-mave.png|alt=Maven build template]]
+5. Configure the pipeline. Select **Maven** template. This template is used instead of *Maven package Java project Web App to Linux on Azure*. The reason is that several webapps will be deployed in the same release pipeline and it will depend on several build results. If you only have one project and you want to release it directly everytime you commit it could be better to use that template. [[/Demo2/images/build-maven.png|alt=Maven build template]]
 6. Review. It creates a sample build definition file (.yml). It is possible to modify the build and finally it only allows to *save and run*. [[/Demo2/images/build-reviewyml.png]]
 
 The previous template asumes that only one root pom.xml file exists in your repository. In the previous demo 3 maven project has been created. So the first change is to modify the parameter *mavenPomFile* to use the library project, **reverser/pom.xml**. 
@@ -114,10 +114,10 @@ steps:
 As a result this build 1 test is executed and it possible to see the code coverage. Also 3 artifacts has been generated.
 [[/Demo2/images/build-resultsyml.png]]
 
-See Test results
+See **Test** results
 [[/Demo2/images/build-testresults.png]]
 
-And Coverage results
+And **Code Coverage** results
 [[/Demo2/images/build-coverageresults.png]]
 
 [libprojectdemo]: https://github.com/felipmiguel/msready19/wiki/Library-project-demo
