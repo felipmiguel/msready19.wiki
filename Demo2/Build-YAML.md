@@ -126,4 +126,3 @@ And **Code Coverage** results
 [[/Demo2/images/build-coverageresults.png]]
 
 [libprojectdemo]: https://github.com/felipmiguel/msready19/wiki/Library-project-demo
-
