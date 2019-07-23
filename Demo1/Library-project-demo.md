@@ -55,13 +55,37 @@ public class SuperUtilitiesTest {
     }
 }
 ```
-You can execute the tests from the:
+You can execute the tests from:
 - *Test Explorer*
-// TODO: ADD picture
-- From the test itself. // TODO: ADD PICTURE
+![Test Explorer](images/test-explorer.png)
+- From the code editor. ![Test code editor](images/test-code.png)
 - From Maven. In maven the tests will be executed in the following standard goals:
   - test 
   - package, and all the goals that include package, such as deploy.
 ```bash
-mvn package
+$ mvn package
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ reverser ---
+[INFO] Surefire report directory: C:\repos\msready19\live\reverser\target\surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running com.msready19.raist213.SuperUtilitiesTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.07 sec
+
+Results :
+
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO]
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ reverser ---
+[INFO] Building jar: C:\repos\msready19\live\reverser\target\reverser-1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.178 s
+[INFO] Finished at: 2019-07-23T11:24:18+02:00
+[INFO] ------------------------------------------------------------------------
 ```
