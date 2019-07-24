@@ -1,5 +1,5 @@
 # Release Pipeline to deploy Java web apps to Azure
-In this it will be shown how to deploy the Java web apps created in the previous demo (([Java EE][webapp], [Java SE][webseapp])) using the results of the [Build Pipeline][buildclassic] previously created.
+In this it will be shown how to deploy the Java web apps created in the previous demo ([Java EE][webapp], [Java SE][webseapp]) using the results of the [Build Pipeline][buildclassic] previously created.
 In this demo:
 * The web application based on [Java EE][webapp] will be deployed to a Tomcat container in Azure App Services and also to Wildfly, a Java EE container. Then the [Java EE][webapp] will be deployed twice.
 * The web application based in [Java SE/Spring framework][webseapp] will be deployed as a Java SE application in Azure App Services.
@@ -41,7 +41,7 @@ To create a Release pipeline that uses the build results follow these steps:
    [[/Demo2/images/release-stage-main.png]]
    4. Configure "Deploy War to Azure App Service" task.
       1. Select the war package file from the source artifacts
-      [[Demo2/images/release-deploywarpackage.png]]
+      [[/Demo2/images/release-deploywarpackage.png]]
       2. Select *Runtime Stack*. In this stage select **Tomcat 9.0 (TOMCAT|9.0-jre8)**
       3. In the *Application and Configuration Settings* section set the following parameter in the *App Settings*: *-JAVA_OPTS "-Dserver.port=80"*. This setting indicates to the Java Runtime the port where it should listen for requests, even if the application is protected using SSL.
       [[/Demo2/images/release-deploywartask.png]]
@@ -54,7 +54,7 @@ To create a Release pipeline that uses the build results follow these steps:
    [[/Demo2/images/release-stage-mainwildfly.png]]
    4. Configure "Deploy War to Azure App Service" task.
       1. Select the war package file from the source artifacts
-      [[Demo2/images/release-deploywarpackage.png]]
+      [[/Demo2/images/release-deploywarpackage.png]]
       2. Select *Runtime Stack*. In this stage select **WildFly 14 - Preview (WILDFLY|14-jre8)**
       3. In the *Application and Configuration Settings* section set the following parameter in the *App Settings*: *-JAVA_OPTS "-Dserver.port=80"*. This setting indicates to the Java Runtime the port where it should listen for requests, even if the application is protected using SSL.
       [[/Demo2/images/release-deploywartaskwildfly.png]]
@@ -69,7 +69,7 @@ To create a Release pipeline that uses the build results follow these steps:
       1. Select the jar package file from the source artifacts
       2. Select *Runtime Stack*. In this stage select **Java SE (JAVA|8-jre8)**
       3. In the *Application and Configuration Settings* section set the following parameter in the *App Settings*: *-JAVA_OPTS "-Dserver.port=80"*. This setting indicates to the Java Runtime the port where it should listen for requests, even if the application is protected using SSL.
-      [[Demo2/images/release-deployjarpackage.png]]
+      [[/Demo2/images/release-deployjarpackage.png]]
    5. (Optional) If anything else is done it will deploy the web application in an azure website in this way: https://appservicename.azurewebsites.net/warfilename/, then in this sample https://raist213wildfly.azurewebsites.net/demowebapp. If you prefer to deploy without the *warfilename* part it is necessary to deploy a war file named *ROOT.war*. This can be done by creating an additional task before the "Deploy War to Azure App Service" task, that executes a PowerShell to rename or copy the war file to ROOT.war
    [[/Demo2/images/release-powershellcpwar.png]]
 
