@@ -120,7 +120,7 @@ The [library][reverser] build should use **deploy** goal instead of *package*. S
 And the [webapp][webapp] build should look like this:
 [[/Demo2/images/feed-build-auth.png]]
 
-Everytime the [library build][reverser] is executed it is published the new version in the private Feed.
+Everytime the [library build][reverser] is executed it is published to the private Feed.
 [[/Demo2/images/feed-build-publish.png]]
 
 ## Using the private Feed
@@ -133,7 +133,7 @@ The first step is to use the Feed as described in this [page](#modify-pomxml-to-
     <version>1.0-SNAPSHOT</version>
 </dependency>
 ```
-Now it is possible to use the referenced libraries in the code. To exemply the usage the RestController has been modified.
+Now it is possible to use the referenced libraries in the code. To exemplify the usage the RestController has been modified.
 
 ```java
 package com.msready19.raist213;
